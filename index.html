@@ -3,64 +3,456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Practical PS4 Slim setup and performance tips for smoother gaming, better downloads and a healthier console.">
-<title>SLIMTWEAK — PS4 Slim Performance Guide</title>
+<title>SLIMTWEAKS | Performance</title>
+
 <style>
-:root{--bg:#090b12;--panel:#121724;--panel2:#171f30;--text:#f4f6fb;--muted:#a5aec2;--red:#ff3d55;--line:#273148;--green:#66e0ad}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#291321 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:#090b12eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:950;letter-spacing:1.4px;font-size:1.2rem}.logo span{color:var(--red)}nav{display:flex;gap:22px;color:var(--muted);font-size:.9rem}nav a:hover{color:white}
-.hero{padding:82px 0 65px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{color:var(--red);font-weight:800;letter-spacing:2px;font-size:.76rem}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.02;margin:14px 0 18px;letter-spacing:-2px}.hero h1 em{font-style:normal;color:var(--red)}.hero p{color:var(--muted);max-width:590px;font-size:1.08rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{padding:12px 18px;border-radius:10px;background:var(--red);font-weight:800;display:inline-block}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.console-art{min-height:270px;border:1px solid #442331;border-radius:24px;background:linear-gradient(145deg,#201522,#101522);display:grid;place-items:center;position:relative;overflow:hidden}.console{width:82%;height:112px;background:linear-gradient(165deg,#292e3b,#080a0f 58%,#1d2230);border-radius:18px;transform:skewY(-8deg) rotate(-4deg);box-shadow:0 32px 45px #0009;position:relative}.console:before{content:"";position:absolute;left:8%;right:8%;top:14px;height:2px;background:#626b7c88}.console:after{content:"";position:absolute;right:8%;bottom:13px;width:8px;height:8px;border-radius:50%;background:#ff425b;box-shadow:0 0 14px #ff425b}.glow{position:absolute;width:210px;height:210px;border-radius:50%;background:#ff315522;filter:blur(35px)}
-section{padding:54px 0}.section-head{margin-bottom:24px}.section-head h2{font-size:2rem;margin:0 0 6px}.section-head p,.muted{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}.number{color:var(--red);font-weight:900;font-size:.8rem;letter-spacing:1px}.card h3{margin:8px 0}.card p{color:var(--muted);font-size:.94rem;margin:0}.tag{display:inline-block;margin-top:14px;padding:4px 9px;border-radius:20px;background:#1e2c2a;color:var(--green);font-size:.75rem;font-weight:800}
-.warning{border:1px solid #69402d;background:#211912;padding:17px 19px;border-radius:13px;color:#f2d3b6;margin-top:18px}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.check input{accent-color:var(--red);width:18px;height:18px;margin-top:4px}.check span{font-size:.95rem}.progress{height:8px;background:#252d3d;border-radius:20px;overflow:hidden;margin:16px 0}.progress div{height:100%;width:0;background:var(--red);transition:width .2s}.faq details{background:var(--panel);border:1px solid var(--line);padding:16px 18px;border-radius:12px;margin:10px 0}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.console-art{min-height:190px}.grid{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}nav{gap:12px;font-size:.78rem}.nav{height:auto;min-height:65px}.logo{font-size:1rem}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    border-bottom: 1px solid #292929;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #ef2929;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    border: 1px solid #333;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button:hover,
+nav button.active {
+    background: #e52525;
+    border-color: #e52525;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #171717, #090909);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: #ef2929;
+}
+
+.hero p {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.tag {
+    color: #ef2929;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #999;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 25px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: #ef2929;
+    transform: translateY(-3px);
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #999;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card button {
+    margin-top: 20px;
+    background: #e52525;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card button:hover {
+    background: #bd1717;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.guide {
+    background: #151515;
+    border-left: 3px solid #ef2929;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.guide h3 {
+    margin-bottom: 10px;
+}
+
+.guide p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.back {
+    background: transparent;
+    color: #ef2929;
+    border: 1px solid #ef2929;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+footer {
+    background: #111;
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 30px 15px;
+    color: #777;
+    font-size: 13px;
+}
+
+footer span {
+    color: #ef2929;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav"><a class="logo" href="#">SLIM<span>TWEAK</span></a><nav><a href="#tweaks">Tweaks</a><a href="#checklist">Checklist</a><a href="#faq">FAQ</a></nav></div></header>
+
+<header>
+    <div class="logo">SLIM<span>TWEAKS</span>™</div>
+
+    <nav>
+        <button class="active" onclick="showPage('home',this)">HOME</button>
+        <button onclick="showPage('pc',this)">PC</button>
+        <button onclick="showPage('ps4',this)">PS4</button>
+        <button onclick="showPage('ps5',this)">PS5</button>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="tag">OPTIMISE. IMPROVE. PERFORM.</div>
+    <h1>WELCOME TO <span>SLIMTWEAKS</span></h1>
+    <p>Performance guides and optimisation for your gaming setup.</p>
+</div>
+
 <main>
-<div class="wrap hero">
- <div><div class="eyebrow">THE PS4 SLIM PERFORMANCE HUB</div><h1>GET MORE FROM YOUR <em>PS4 SLIM.</em></h1><p>Simple, safe setup tips for smoother gameplay, more reliable downloads and a console that stays in good condition. No fake “secret FPS boost” claims.</p><div class="actions"><a class="btn" href="#tweaks">Explore the tweaks</a><a class="btn secondary" href="#checklist">Start checklist</a></div></div>
- <div class="console-art" aria-label="Stylized illustration of a PS4 Slim console"><div class="glow"></div><div class="console"></div></div>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+<div class="container">
+    <h2 class="section-title">CHOOSE YOUR PLATFORM</h2>
+    <p class="description">
+        Select your device to explore optimisation guides,
+        settings and performance tips.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🖥️</div>
+            <h3>PC OPTIMISATION</h3>
+            <p>Windows settings, gaming performance,
+            graphics and system optimisation.</p>
+            <button onclick="showPage('pc')">EXPLORE PC</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>PLAYSTATION 4</h3>
+            <p>PS4 performance, network settings,
+            controller and display guides.</p>
+            <button onclick="showPage('ps4')">EXPLORE PS4</button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>PLAYSTATION 5</h3>
+            <p>PS5 settings, network optimisation,
+            controller and display guides.</p>
+            <button onclick="showPage('ps5')">EXPLORE PS5</button>
+        </div>
+
+    </div>
 </div>
-<section id="tweaks"><div class="wrap"><div class="section-head"><h2>Performance tweaks</h2><p>Start with the changes that make a real difference.</p></div>
-<div class="grid">
- <article class="card"><div class="number">01 / SYSTEM</div><h3>Keep system software updated</h3><p>Open Settings → System Software Update and install official updates. Updates can improve stability and security.</p><span class="tag">Recommended</span></article>
- <article class="card"><div class="number">02 / STORAGE</div><h3>Free up storage space</h3><p>Go to Settings → Storage. Remove games and captures you no longer need, after backing up anything important.</p><span class="tag">Easy win</span></article>
- <article class="card"><div class="number">03 / NETWORK</div><h3>Use a wired connection</h3><p>If possible, connect the PS4 Slim to your router with an Ethernet cable. It can make your connection more consistent than Wi‑Fi.</p><span class="tag">Online gaming</span></article>
- <article class="card"><div class="number">04 / DISPLAY</div><h3>Check video output</h3><p>Settings → Sound and Screen → Video Output Settings. Use a resolution supported by your display; lowering resolution does not guarantee higher game FPS.</p><span class="tag">Display setup</span></article>
- <article class="card"><div class="number">05 / MAINTENANCE</div><h3>Give the console airflow</h3><p>Place it on a hard, open surface. Keep vents clear and dust the outside gently. Avoid enclosed cabinets and soft bedding.</p><span class="tag">Console care</span></article>
- <article class="card"><div class="number">06 / STORAGE UPGRADE</div><h3>Consider an SSD</h3><p>A compatible 2.5-inch SATA SSD can reduce some loading times compared with an older hard drive. It does not turn the Slim into a higher-FPS console.</p><span class="tag">Optional upgrade</span></article>
- <article class="card"><div class="number">07 / SOFTWARE</div><h3>Close unused apps</h3><p>Close apps you are not using before launching a game. This helps keep your setup tidy, though it will not create a guaranteed FPS increase.</p><span class="tag">Quick setup</span></article>
- <article class="card"><div class="number">08 / CONTROLLER</div><h3>Reduce input distractions</h3><p>Keep the controller charged, update it through the console when prompted, and use a stable USB cable if you prefer a wired connection.</p><span class="tag">Gameplay setup</span></article>
- <article class="card"><div class="number">09 / DATABASE</div><h3>Safe Mode: rebuild database</h3><p>If menus or content navigation are unusually slow, Sony's Rebuild Database option may help reorganize system content. It is not an FPS boost and should be used only when needed.</p><span class="tag">Troubleshooting</span></article>
+</section>
+
+<!-- PC -->
+
+<section id="pc" class="page">
+<div class="container">
+    <button class="back" onclick="showPage('home')">← BACK HOME</button>
+
+    <div class="tag">SLIMTWEAKS / PC</div>
+    <h2 class="section-title">PC OPTIMISATION</h2>
+    <p class="description">Improve your Windows gaming experience.</p>
+
+    <div class="guide">
+        <h3>⚡ Windows Gaming Mode</h3>
+        <p>Enable Windows Game Mode in Settings
+        → Gaming → Game Mode.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🚀 Startup Applications</h3>
+        <p>Review unnecessary startup applications
+        in Task Manager to reduce background activity.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🎯 Graphics Settings</h3>
+        <p>Adjust in-game graphics settings to balance
+        visual quality and performance.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🧹 Storage Management</h3>
+        <p>Remove unnecessary files and keep enough
+        free storage for Windows and games.</p>
+    </div>
 </div>
-<div class="warning"><strong>Important:</strong> PS4 Slim performance is limited by its hardware. Most games have a developer-set frame-rate target, often 30 or 60 FPS. There is no safe setting that unlocks unlimited FPS. Avoid jailbreaks, unofficial “FPS unlockers”, overclocking guides and random system files.</div>
-</div></section>
-<section id="checklist"><div class="wrap"><div class="section-head"><h2>Your setup checklist</h2><p>Tick off each step as you complete it.</p></div><div class="muted" id="count">0 of 8 completed</div><div class="progress"><div id="bar"></div></div><div class="checklist" id="checks">
-<label class="check"><input type="checkbox"><span>My PS4 system software is up to date.</span></label>
-<label class="check"><input type="checkbox"><span>I have enough free storage for updates and games.</span></label>
-<label class="check"><input type="checkbox"><span>The console has open space around its vents.</span></label>
-<label class="check"><input type="checkbox"><span>I have cleaned dust from the outside vents gently.</span></label>
-<label class="check"><input type="checkbox"><span>I use Ethernet when a stable wired connection is possible.</span></label>
-<label class="check"><input type="checkbox"><span>My display is set to a supported resolution.</span></label>
-<label class="check"><input type="checkbox"><span>I have closed apps I am not using.</span></label>
-<label class="check"><input type="checkbox"><span>I have backed up important saved data.</span></label>
-</div></div></section>
-<section id="faq"><div class="wrap"><div class="section-head"><h2>Quick answers</h2><p>What these tweaks can—and cannot—do.</p></div><div class="faq">
-<details><summary>Can I get 120 FPS on a PS4 Slim?</summary><p>No. The PS4 Slim does not support 120 FPS gameplay output. Game frame rates are also limited by each game's design and the console's hardware.</p></details>
-<details><summary>Does changing resolution increase FPS?</summary><p>Not reliably. Many PS4 games use fixed rendering settings, so changing the console's output resolution may not change the game's internal rendering workload.</p></details>
-<details><summary>Will an SSD make games run faster?</summary><p>An SSD can improve loading in some games and make menus feel more responsive. It usually does not increase the frame rate.</p></details>
-<details><summary>Is Rebuild Database safe?</summary><p>It is a built-in Safe Mode maintenance option. It is not a routine FPS tweak. Back up important saved data first, and do not choose Initialize PS4—that option can erase user data.</p></details>
-<details><summary>What about Boost Mode?</summary><p>Boost Mode is a PS4 Pro feature, not a PS4 Slim feature. You will not find it on the Slim.</p></details>
-</div></div></section>
+</section>
+
+<!-- PS4 -->
+
+<section id="ps4" class="page">
+<div class="container">
+    <button class="back" onclick="showPage('home')">← BACK HOME</button>
+
+    <div class="tag">SLIMTWEAKS / PLAYSTATION</div>
+    <h2 class="section-title">PS4 OPTIMISATION</h2>
+    <p class="description">
+        Get familiar with your PS4 settings and improve
+        your gaming experience.
+    </p>
+
+    <div class="guide">
+        <h3>🌐 Network Optimisation</h3>
+        <p>Use a wired Ethernet connection where possible.
+        Check your connection under Settings → Network
+        → Test Internet Connection.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🎮 Controller Settings</h3>
+        <p>Adjust sensitivity, button assignments and
+        controller settings inside supported games.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🖥️ Display Settings</h3>
+        <p>Go to Settings → Sound and Screen → Video Output
+        Settings. Choose a resolution supported by your display.</p>
+    </div>
+
+    <div class="guide">
+        <h3>💾 Storage Management</h3>
+        <p>Check Settings → Storage to manage game
+        installations and available space.</p>
+    </div>
+
+    <div class="guide">
+        <h3>⚡ System Updates</h3>
+        <p>Keep your PS4 system software updated
+        for security, compatibility and stability.</p>
+    </div>
+</div>
+</section>
+
+<!-- PS5 -->
+
+<section id="ps5" class="page">
+<div class="container">
+    <button class="back" onclick="showPage('home')">← BACK HOME</button>
+
+    <div class="tag">SLIMTWEAKS / PLAYSTATION</div>
+    <h2 class="section-title">PS5 OPTIMISATION</h2>
+    <p class="description">
+        Explore PS5 settings and learn how to
+        configure your console for gaming.
+    </p>
+
+    <div class="guide">
+        <h3>🌐 Network Optimisation</h3>
+        <p>Use Ethernet where possible. Open Settings
+        → Network → Connection Status to check your
+        connection and network information.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🎮 Controller Settings</h3>
+        <p>Explore Settings → Accessories → Controller
+        to configure available controller options.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🖥️ Display & Graphics</h3>
+        <p>Open Settings → Screen and Video to configure
+        resolution, HDR and other supported display options.</p>
+    </div>
+
+    <div class="guide">
+        <h3>💾 Storage Management</h3>
+        <p>Open Settings → Storage to manage installed
+        games, applications and console storage.</p>
+    </div>
+
+    <div class="guide">
+        <h3>⚡ Performance Settings</h3>
+        <p>Open Settings → Saved Data and Game/App Settings
+        → Game Presets. Choose Performance Mode when
+        supported by the game.</p>
+    </div>
+
+    <div class="guide">
+        <h3>🔄 System Software</h3>
+        <p>Keep your PS5 updated to receive system
+        improvements, security updates and compatibility fixes.</p>
+    </div>
+</div>
+</section>
+
 </main>
-<footer><div class="wrap">SLIMTWEAK · Independent community guide. PlayStation and PS4 are trademarks of Sony Interactive Entertainment. This site is not affiliated with or endorsed by Sony.</div></footer>
+
+<footer>
+    <p>© 2026 <span>SLIMTWEAKS™</span> — All rights reserved.</p>
+    <p style="margin-top:8px;">Independent gaming optimisation project.
+    Not affiliated with Sony or Microsoft.</p>
+</footer>
+
 <script>
-const boxes=[...document.querySelectorAll('#checks input')],count=document.getElementById('count'),bar=document.getElementById('bar');
-function update(){const n=boxes.filter(x=>x.checked).length;count.textContent=`${n} of ${boxes.length} completed`;bar.style.width=`${n/boxes.length*100}%`}
-boxes.forEach(x=>x.addEventListener('change',update));update();
+function showPage(page, button) {
+    document.querySelectorAll('.page').forEach(section => {
+        section.classList.remove('active');
+    });
+
+    const selected = document.getElementById(page);
+
+    if (selected) {
+        selected.classList.add('active');
+    }
+
+    document.querySelectorAll('nav button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    if (button) {
+        button.classList.add('active');
+    } else {
+        const navButton = document.querySelector(
+            'nav button[onclick*="' + page + '"]'
+        );
+
+        if (navButton) navButton.classList.add('active');
+    }
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
 </script>
-</body></html>
+
+</body>
+</html>
