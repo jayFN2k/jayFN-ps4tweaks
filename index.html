@@ -3,219 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLIMTWEAKS | Performance</title>
+<title>SLIMTWEAKS™ | Gaming Optimisation</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-    background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
+    background:#090909;
+    color:#fff;
+    font-family:Arial,sans-serif;
 }
 
 header {
-    background: #111;
-    border-bottom: 1px solid #292929;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    background:#111;
+    border-bottom:1px solid #292929;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
+.logo { font-size:25px; font-weight:900; }
+.logo span { color:#ef2929; }
 
-.logo span {
-    color: #ef2929;
-}
-
-nav {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
+nav { display:flex; gap:8px; flex-wrap:wrap; }
 
 nav button {
-    background: transparent;
-    border: 1px solid #333;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
+    background:transparent;
+    border:1px solid #333;
+    color:white;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
 }
 
-nav button:hover,
-nav button.active {
-    background: #e52525;
-    border-color: #e52525;
+nav button:hover, nav button.active {
+    background:#e52525;
+    border-color:#e52525;
 }
 
 .hero {
-    text-align: center;
-    padding: 85px 20px;
-    background: linear-gradient(135deg, #171717, #090909);
-}
-
-.hero h1 {
-    font-size: clamp(35px, 7vw, 65px);
-    font-weight: 900;
-}
-
-.hero h1 span {
-    color: #ef2929;
-}
-
-.hero p {
-    color: #aaa;
-    margin-top: 15px;
-    font-size: 16px;
+    text-align:center;
+    padding:90px 20px;
+    background:linear-gradient(135deg,#191919,#090909);
 }
 
 .tag {
-    color: #ef2929;
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: bold;
-    margin-bottom: 15px;
+    color:#ef2929;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:4px;
+    margin-bottom:17px;
 }
+
+.hero h1 { font-size:clamp(35px,7vw,65px); }
+.hero h1 span { color:#ef2929; }
+.hero p { color:#aaa; margin-top:15px; line-height:1.7; }
 
 .container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 55px 20px;
+    max-width:1100px;
+    margin:auto;
+    padding:55px 20px;
 }
 
-.section-title {
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.description {
-    color: #999;
-    margin-bottom: 30px;
-    line-height: 1.6;
-}
+.section-title { font-size:28px; margin-bottom:12px; }
+.description { color:#999; line-height:1.7; margin-bottom:30px; }
 
 .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
 }
 
 .card {
-    background: #141414;
-    border: 1px solid #292929;
-    border-radius: 12px;
-    padding: 25px;
-    transition: .2s;
+    background:#151515;
+    border:1px solid #292929;
+    border-radius:12px;
+    padding:25px;
+    transition:.2s;
 }
 
 .card:hover {
-    border-color: #ef2929;
-    transform: translateY(-3px);
+    border-color:#ef2929;
+    transform:translateY(-3px);
 }
 
-.card .icon {
-    font-size: 35px;
-    margin-bottom: 15px;
+.icon { font-size:35px; margin-bottom:15px; }
+.card h3 { margin-bottom:12px; }
+.card p { color:#999; font-size:14px; line-height:1.7; }
+
+.btn {
+    background:#e52525;
+    color:white;
+    border:0;
+    border-radius:6px;
+    padding:12px 18px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:18px;
 }
 
-.card h3 {
-    margin-bottom: 12px;
-}
+.btn:hover { background:#b91c1c; }
 
-.card p {
-    color: #999;
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-.card button {
-    margin-top: 20px;
-    background: #e52525;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    padding: 11px 18px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.card button:hover {
-    background: #bd1717;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.guide {
-    background: #151515;
-    border-left: 3px solid #ef2929;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-}
-
-.guide h3 {
-    margin-bottom: 10px;
-}
-
-.guide p {
-    color: #aaa;
-    line-height: 1.7;
-}
+.page { display:none; }
+.page.active { display:block; }
 
 .back {
-    background: transparent;
-    color: #ef2929;
-    border: 1px solid #ef2929;
-    border-radius: 6px;
-    padding: 10px 15px;
-    cursor: pointer;
-    margin-bottom: 25px;
+    background:transparent;
+    color:#ef2929;
+    border:1px solid #ef2929;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-bottom:30px;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:30px 0;
+}
+
+.stat {
+    background:#151515;
+    border:1px solid #292929;
+    padding:20px;
+    border-radius:9px;
+}
+
+.stat h3 { color:#ef2929; margin-bottom:7px; }
+.stat p { color:#999; font-size:13px; }
+
+.guide {
+    background:#151515;
+    border:1px solid #292929;
+    border-left:3px solid #ef2929;
+    padding:20px;
+    border-radius:7px;
+    margin-bottom:13px;
+}
+
+.guide h3 { margin-bottom:10px; font-size:17px; }
+.guide p { color:#aaa; line-height:1.7; font-size:14px; }
+.guide ul { margin:12px 0 0 20px; color:#aaa; }
+.guide li { margin-bottom:9px; line-height:1.6; }
+
+details {
+    background:#151515;
+    border:1px solid #292929;
+    border-radius:8px;
+    margin-bottom:12px;
+    padding:17px;
+}
+
+summary {
+    cursor:pointer;
+    font-weight:bold;
+}
+
+details p, details li {
+    color:#aaa;
+    font-size:14px;
+    line-height:1.8;
+    margin-top:12px;
+}
+
+details ul { padding-left:20px; }
+
+.notice {
+    background:#211313;
+    border:1px solid #572323;
+    padding:16px;
+    border-radius:8px;
+    color:#ddd;
+    line-height:1.7;
+    font-size:13px;
+    margin:20px 0;
+}
+
+.category {
+    color:#ef2929;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin:35px 0 15px;
 }
 
 footer {
-    background: #111;
-    border-top: 1px solid #292929;
-    text-align: center;
-    padding: 30px 15px;
-    color: #777;
-    font-size: 13px;
+    background:#111;
+    border-top:1px solid #292929;
+    padding:30px;
+    text-align:center;
+    color:#777;
+    font-size:13px;
+    line-height:2;
 }
 
-footer span {
-    color: #ef2929;
-}
+footer span { color:#ef2929; }
 
 @media(max-width:600px) {
-    header {
-        justify-content: center;
-    }
-
-    nav {
-        justify-content: center;
-    }
-
-    .hero {
-        padding: 65px 15px;
-    }
+    header { justify-content:center; }
+    nav { justify-content:center; }
+    .hero { padding:65px 15px; }
 }
 </style>
 </head>
@@ -224,7 +217,6 @@ footer span {
 
 <header>
     <div class="logo">SLIM<span>TWEAKS</span>™</div>
-
     <nav>
         <button class="active" onclick="showPage('home',this)">HOME</button>
         <button onclick="showPage('pc',this)">PC</button>
@@ -235,20 +227,22 @@ footer span {
 
 <div class="hero">
     <div class="tag">OPTIMISE. IMPROVE. PERFORM.</div>
-    <h1>WELCOME TO <span>SLIMTWEAKS</span></h1>
-    <p>Performance guides and optimisation for your gaming setup.</p>
+    <h1>SLIM<span>TWEAKS</span>™</h1>
+    <p>Your gaming optimisation hub.<br>
+    Explore guides, settings and ways to improve your setup.</p>
 </div>
 
 <main>
 
-<!-- HOME -->
+<!-- HOME PAGE -->
 
 <section id="home" class="page active">
 <div class="container">
+
     <h2 class="section-title">CHOOSE YOUR PLATFORM</h2>
     <p class="description">
-        Select your device to explore optimisation guides,
-        settings and performance tips.
+        Select your gaming platform to explore detailed
+        optimisation guides, settings and troubleshooting.
     </p>
 
     <div class="cards">
@@ -256,163 +250,503 @@ footer span {
         <div class="card">
             <div class="icon">🖥️</div>
             <h3>PC OPTIMISATION</h3>
-            <p>Windows settings, gaming performance,
-            graphics and system optimisation.</p>
-            <button onclick="showPage('pc')">EXPLORE PC</button>
+            <p>Windows optimisation, FPS improvements,
+            graphics, latency and gaming performance.</p>
+            <button class="btn" onclick="showPage('pc')">EXPLORE PC →</button>
         </div>
 
         <div class="card">
             <div class="icon">🎮</div>
             <h3>PLAYSTATION 4</h3>
-            <p>PS4 performance, network settings,
-            controller and display guides.</p>
-            <button onclick="showPage('ps4')">EXPLORE PS4</button>
+            <p>PS4 system settings, network configuration,
+            display, controller and gaming guides.</p>
+            <button class="btn" onclick="showPage('ps4')">EXPLORE PS4 →</button>
         </div>
 
         <div class="card">
             <div class="icon">🎮</div>
             <h3>PLAYSTATION 5</h3>
-            <p>PS5 settings, network optimisation,
-            controller and display guides.</p>
-            <button onclick="showPage('ps5')">EXPLORE PS5</button>
+            <p>PS5 performance settings, 120Hz setup,
+            DualSense, network and display optimisation.</p>
+            <button class="btn" onclick="showPage('ps5')">EXPLORE PS5 →</button>
         </div>
 
     </div>
+
+    <div class="category">ABOUT SLIMTWEAKS</div>
+
+    <div class="guide">
+        <h3>⚡ Our Mission</h3>
+        <p>SLIMTWEAKS provides gaming guides and
+        configuration information to help players
+        understand and improve their gaming setups.
+        Our goal is to make optimisation easier for everyone.</p>
+    </div>
+
+    <div class="guide">
+        <h3>📚 Detailed Guides</h3>
+        <p>Learn what different settings do, how to
+        configure your device and how to troubleshoot
+        common gaming problems.</p>
+    </div>
+
 </div>
 </section>
 
-<!-- PC -->
+
+<!-- PC PAGE -->
 
 <section id="pc" class="page">
 <div class="container">
-    <button class="back" onclick="showPage('home')">← BACK HOME</button>
 
-    <div class="tag">SLIMTWEAKS / PC</div>
-    <h2 class="section-title">PC OPTIMISATION</h2>
-    <p class="description">Improve your Windows gaming experience.</p>
+<button class="back" onclick="showPage('home')">← BACK HOME</button>
 
-    <div class="guide">
-        <h3>⚡ Windows Gaming Mode</h3>
-        <p>Enable Windows Game Mode in Settings
-        → Gaming → Game Mode.</p>
-    </div>
+<div class="tag">SLIMTWEAKS / PC</div>
+<h2 class="section-title">PC OPTIMISATION</h2>
+<p class="description">
+Explore Windows settings, graphics configurations
+and ways to improve your gaming experience.
+</p>
 
-    <div class="guide">
-        <h3>🚀 Startup Applications</h3>
-        <p>Review unnecessary startup applications
-        in Task Manager to reduce background activity.</p>
-    </div>
+<div class="stats">
+    <div class="stat"><h3>WINDOWS</h3><p>10 & 11 guides</p></div>
+    <div class="stat"><h3>FPS</h3><p>Performance guides</p></div>
+    <div class="stat"><h3>LATENCY</h3><p>Input and network</p></div>
+</div>
 
-    <div class="guide">
-        <h3>🎯 Graphics Settings</h3>
-        <p>Adjust in-game graphics settings to balance
-        visual quality and performance.</p>
-    </div>
+<div class="category">WINDOWS OPTIMISATION</div>
 
-    <div class="guide">
-        <h3>🧹 Storage Management</h3>
-        <p>Remove unnecessary files and keep enough
-        free storage for Windows and games.</p>
-    </div>
+<details>
+<summary>⚡ 1. Windows Game Mode</summary>
+<p>Game Mode helps Windows prioritise gaming
+when supported.</p>
+<ul>
+<li>Open Windows Settings.</li>
+<li>Select Gaming.</li>
+<li>Open Game Mode.</li>
+<li>Turn Game Mode on.</li>
+</ul>
+</details>
+
+<details>
+<summary>🚀 2. Startup Applications</summary>
+<p>Unnecessary startup apps can use memory and
+system resources.</p>
+<ul>
+<li>Open Task Manager.</li>
+<li>Select Startup apps.</li>
+<li>Review applications you don't need at startup.</li>
+<li>Disable only applications you recognise and don't need.</li>
+</ul>
+</details>
+
+<details>
+<summary>🧹 3. Storage Optimisation</summary>
+<p>Keep enough free space for Windows updates,
+games and temporary files.</p>
+<ul>
+<li>Open Settings.</li>
+<li>Select System → Storage.</li>
+<li>Review temporary files.</li>
+<li>Remove files you no longer need.</li>
+</ul>
+</details>
+
+<div class="category">GAMING PERFORMANCE</div>
+
+<details>
+<summary>🎯 4. In-Game Graphics Settings</summary>
+<p>Graphics settings affect visual quality and
+performance differently depending on your hardware.</p>
+<ul>
+<li>Lower demanding effects if performance is poor.</li>
+<li>Adjust shadows and reflections.</li>
+<li>Use a resolution supported by your monitor.</li>
+<li>Test changes individually.</li>
+</ul>
+</details>
+
+<details>
+<summary>🖥️ 5. Windows Graphics Settings</summary>
+<p>Windows allows you to select graphics preferences
+for individual applications.</p>
+<ul>
+<li>Open Settings → System → Display.</li>
+<li>Select Graphics.</li>
+<li>Choose your game.</li>
+<li>Review available GPU preferences.</li>
+</ul>
+</details>
+
+<details>
+<summary>🎮 6. Background Applications</summary>
+<p>Close unnecessary applications while gaming.
+Recording and streaming software can also use
+CPU, GPU and memory resources.</p>
+</details>
+
+<div class="category">NETWORK & LATENCY</div>
+
+<details>
+<summary>🌐 7. Network Optimisation</summary>
+<ul>
+<li>Use Ethernet when possible.</li>
+<li>Avoid large downloads while gaming.</li>
+<li>Check for network congestion.</li>
+<li>Use a reliable router connection.</li>
+</ul>
+</details>
+
+<details>
+<summary>⌨️ 8. Input Latency</summary>
+<p>Keep graphics drivers updated and use a
+stable frame rate. Check your monitor's refresh
+rate and enable supported low-latency options.</p>
+</details>
+
+<div class="category">MAINTENANCE</div>
+
+<details>
+<summary>🔧 9. Driver Updates</summary>
+<p>Keep your graphics and chipset drivers updated
+using the official manufacturer sources.</p>
+</details>
+
+<details>
+<summary>❓ 10. Common PC Problems</summary>
+<ul>
+<li>Low FPS: check graphics settings and background usage.</li>
+<li>Stuttering: check temperatures and memory usage.</li>
+<li>High ping: investigate your network connection.</li>
+<li>Crashes: check game files and driver compatibility.</li>
+</ul>
+</details>
+
+<div class="notice">
+Tip: No single Windows tweak guarantees higher FPS.
+Results depend on your hardware, game and configuration.
+</div>
+
 </div>
 </section>
 
-<!-- PS4 -->
+
+<!-- PS4 PAGE -->
 
 <section id="ps4" class="page">
 <div class="container">
-    <button class="back" onclick="showPage('home')">← BACK HOME</button>
 
-    <div class="tag">SLIMTWEAKS / PLAYSTATION</div>
-    <h2 class="section-title">PS4 OPTIMISATION</h2>
-    <p class="description">
-        Get familiar with your PS4 settings and improve
-        your gaming experience.
-    </p>
+<button class="back" onclick="showPage('home')">← BACK HOME</button>
 
-    <div class="guide">
-        <h3>🌐 Network Optimisation</h3>
-        <p>Use a wired Ethernet connection where possible.
-        Check your connection under Settings → Network
-        → Test Internet Connection.</p>
-    </div>
+<div class="tag">SLIMTWEAKS / PLAYSTATION</div>
+<h2 class="section-title">PS4 OPTIMISATION</h2>
+<p class="description">
+Explore PlayStation 4 settings, connection guides,
+controller configuration and gaming tips.
+</p>
 
-    <div class="guide">
-        <h3>🎮 Controller Settings</h3>
-        <p>Adjust sensitivity, button assignments and
-        controller settings inside supported games.</p>
-    </div>
+<div class="stats">
+    <div class="stat"><h3>NETWORK</h3><p>Connection guides</p></div>
+    <div class="stat"><h3>DISPLAY</h3><p>Video configuration</p></div>
+    <div class="stat"><h3>GAMING</h3><p>Performance tips</p></div>
+</div>
 
-    <div class="guide">
-        <h3>🖥️ Display Settings</h3>
-        <p>Go to Settings → Sound and Screen → Video Output
-        Settings. Choose a resolution supported by your display.</p>
-    </div>
+<div class="category">NETWORK OPTIMISATION</div>
 
-    <div class="guide">
-        <h3>💾 Storage Management</h3>
-        <p>Check Settings → Storage to manage game
-        installations and available space.</p>
-    </div>
+<details>
+<summary>🌐 1. Ethernet Connection</summary>
+<p>A wired connection can provide more consistent
+network performance than Wi-Fi.</p>
+<ul>
+<li>Connect an Ethernet cable to your PS4.</li>
+<li>Open Settings → Network.</li>
+<li>Select Set Up Internet Connection.</li>
+<li>Choose Use a LAN Cable.</li>
+<li>Select Easy for automatic configuration.</li>
+</ul>
+</details>
 
-    <div class="guide">
-        <h3>⚡ System Updates</h3>
-        <p>Keep your PS4 system software updated
-        for security, compatibility and stability.</p>
-    </div>
+<details>
+<summary>🌍 2. DNS Configuration</summary>
+<p>DNS translates website and service names into
+network addresses. Changing DNS does not guarantee
+lower gaming ping.</p>
+<ul>
+<li>Open Settings → Network.</li>
+<li>Select Set Up Internet Connection.</li>
+<li>Choose Wi-Fi or LAN.</li>
+<li>Select Custom.</li>
+<li>Choose Automatic IP Address.</li>
+<li>Choose Manual DNS if you want to configure it.</li>
+<li>Save and test your connection.</li>
+</ul>
+</details>
+
+<details>
+<summary>📡 3. Wi-Fi Connection</summary>
+<ul>
+<li>Keep your console reasonably close to the router.</li>
+<li>Reduce obstacles between the router and console.</li>
+<li>Avoid heavy downloads during online matches.</li>
+<li>Compare Wi-Fi and Ethernet stability.</li>
+</ul>
+</details>
+
+<div class="category">DISPLAY & GRAPHICS</div>
+
+<details>
+<summary>🖥️ 4. Video Output Settings</summary>
+<ul>
+<li>Open Settings → Sound and Screen.</li>
+<li>Select Video Output Settings.</li>
+<li>Choose a resolution supported by your display.</li>
+<li>Review RGB Range and HDR compatibility.</li>
+</ul>
+<p>Higher resolutions and HDR depend on
+your television or monitor.</p>
+</details>
+
+<details>
+<summary>🎯 5. Display Refresh Rate</summary>
+<p>PS4 games generally target up to 60 FPS.
+A 120Hz monitor does not automatically make
+a PS4 game run at 120 FPS.</p>
+</details>
+
+<div class="category">CONTROLLER OPTIMISATION</div>
+
+<details>
+<summary>🎮 6. DualShock 4 Settings</summary>
+<ul>
+<li>Open Settings → Devices → Controllers.</li>
+<li>Adjust available controller options.</li>
+<li>Configure button assignments if required.</li>
+<li>Adjust sensitivity inside individual games.</li>
+</ul>
+</details>
+
+<details>
+<summary>🔋 7. Controller Maintenance</summary>
+<ul>
+<li>Keep controller firmware and console software updated.</li>
+<li>Use a suitable USB cable when charging.</li>
+<li>Keep the controller clean.</li>
+<li>Check for worn buttons or analogue sticks.</li>
+</ul>
+</details>
+
+<div class="category">STORAGE & SYSTEM</div>
+
+<details>
+<summary>💾 8. Storage Management</summary>
+<ul>
+<li>Open Settings → Storage.</li>
+<li>Review installed games and applications.</li>
+<li>Remove games you no longer use.</li>
+<li>Back up important saved data.</li>
+</ul>
+</details>
+
+<details>
+<summary>⚙️ 9. System Software Updates</summary>
+<p>Keep your console updated using the official
+PlayStation system update process.</p>
+</details>
+
+<div class="category">FORTNITE OPTIMISATION</div>
+
+<details>
+<summary>🏆 10. Fortnite Settings</summary>
+<ul>
+<li>Review your in-game controller sensitivity.</li>
+<li>Configure button assignments.</li>
+<li>Use the best supported display resolution.</li>
+<li>Check your matchmaking region.</li>
+<li>Use a stable internet connection.</li>
+</ul>
+</details>
+
+<div class="notice">
+Important: PS4 hardware has fixed performance limits.
+Settings cannot turn a standard PS4 into a PS5 or
+unlock unsupported frame rates.
+</div>
+
 </div>
 </section>
 
-<!-- PS5 -->
+
+<!-- PS5 PAGE -->
 
 <section id="ps5" class="page">
 <div class="container">
-    <button class="back" onclick="showPage('home')">← BACK HOME</button>
 
-    <div class="tag">SLIMTWEAKS / PLAYSTATION</div>
-    <h2 class="section-title">PS5 OPTIMISATION</h2>
-    <p class="description">
-        Explore PS5 settings and learn how to
-        configure your console for gaming.
-    </p>
+<button class="back" onclick="showPage('home')">← BACK HOME</button>
 
-    <div class="guide">
-        <h3>🌐 Network Optimisation</h3>
-        <p>Use Ethernet where possible. Open Settings
-        → Network → Connection Status to check your
-        connection and network information.</p>
-    </div>
+<div class="tag">SLIMTWEAKS / PLAYSTATION</div>
+<h2 class="section-title">PS5 OPTIMISATION</h2>
+<p class="description">
+Explore PlayStation 5 settings, display configuration,
+network improvements and DualSense guides.
+</p>
 
-    <div class="guide">
-        <h3>🎮 Controller Settings</h3>
-        <p>Explore Settings → Accessories → Controller
-        to configure available controller options.</p>
-    </div>
+<div class="stats">
+    <div class="stat"><h3>120Hz</h3><p>Supported display guides</p></div>
+    <div class="stat"><h3>DUALSENSE</h3><p>Controller configuration</p></div>
+    <div class="stat"><h3>NETWORK</h3><p>Connection guides</p></div>
+</div>
 
-    <div class="guide">
-        <h3>🖥️ Display & Graphics</h3>
-        <p>Open Settings → Screen and Video to configure
-        resolution, HDR and other supported display options.</p>
-    </div>
+<div class="category">PERFORMANCE SETTINGS</div>
 
-    <div class="guide">
-        <h3>💾 Storage Management</h3>
-        <p>Open Settings → Storage to manage installed
-        games, applications and console storage.</p>
-    </div>
+<details>
+<summary>⚡ 1. Performance Mode</summary>
+<p>PS5 Game Presets can prioritise performance
+in supported games.</p>
+<ul>
+<li>Open Settings.</li>
+<li>Go to Saved Data and Game/App Settings.</li>
+<li>Select Game Presets.</li>
+<li>Choose Performance Mode or Resolution Mode.</li>
+</ul>
+<p>Individual games may have their own graphics settings.</p>
+</details>
 
-    <div class="guide">
-        <h3>⚡ Performance Settings</h3>
-        <p>Open Settings → Saved Data and Game/App Settings
-        → Game Presets. Choose Performance Mode when
-        supported by the game.</p>
-    </div>
+<details>
+<summary>🎮 2. Game Performance Settings</summary>
+<p>Some games offer separate graphics options.</p>
+<ul>
+<li>Look for Performance and Quality modes.</li>
+<li>Choose the mode that suits your preferences.</li>
+<li>Check whether the game supports 120 FPS.</li>
+</ul>
+</details>
 
-    <div class="guide">
-        <h3>🔄 System Software</h3>
-        <p>Keep your PS5 updated to receive system
-        improvements, security updates and compatibility fixes.</p>
-    </div>
+<div class="category">DISPLAY & GRAPHICS</div>
+
+<details>
+<summary>🖥️ 3. 120Hz Display Setup</summary>
+<ul>
+<li>Open Settings → Screen and Video.</li>
+<li>Select Video Output.</li>
+<li>Check your current resolution and refresh rate.</li>
+<li>Enable 120Hz Output when supported.</li>
+<li>Use a compatible display and HDMI connection.</li>
+</ul>
+<p>Not every game supports 120Hz or 120 FPS.
+Your monitor or TV must also support the feature.</p>
+</details>
+
+<details>
+<summary>🌈 4. HDR Settings</summary>
+<ul>
+<li>Open Settings → Screen and Video.</li>
+<li>Select Video Output.</li>
+<li>Review HDR settings.</li>
+<li>Calibrate HDR using the on-screen instructions.</li>
+</ul>
+</details>
+
+<details>
+<summary>📺 5. Resolution Configuration</summary>
+<p>Choose Automatic or a resolution supported
+by your display. A higher resolution does not
+always mean a higher frame rate.</p>
+</details>
+
+<div class="category">NETWORK OPTIMISATION</div>
+
+<details>
+<summary>🌐 6. Ethernet Configuration</summary>
+<ul>
+<li>Connect an Ethernet cable.</li>
+<li>Open Settings → Network → Settings.</li>
+<li>Select Set Up Internet Connection.</li>
+<li>Choose Set Up Wired LAN.</li>
+<li>Test your connection.</li>
+</ul>
+</details>
+
+<details>
+<summary>📡 7. Wi-Fi Configuration</summary>
+<ul>
+<li>Use a reliable Wi-Fi signal.</li>
+<li>Consider 5GHz Wi-Fi when close enough to the router.</li>
+<li>Reduce interference from other devices.</li>
+<li>Compare connection stability with Ethernet.</li>
+</ul>
+</details>
+
+<details>
+<summary>🌍 8. DNS Settings</summary>
+<p>You can configure DNS manually through
+the PS5 network settings. Different DNS providers
+do not guarantee lower ping or faster matchmaking.</p>
+</details>
+
+<div class="category">DUALSENSE CONTROLLER</div>
+
+<details>
+<summary>🎮 9. DualSense Configuration</summary>
+<ul>
+<li>Open Settings → Accessories → Controller.</li>
+<li>Review vibration intensity.</li>
+<li>Adjust trigger effect intensity.</li>
+<li>Configure other available controller preferences.</li>
+</ul>
+</details>
+
+<details>
+<summary>🎯 10. Fortnite Controller Settings</summary>
+<ul>
+<li>Configure look sensitivity.</li>
+<li>Review ADS sensitivity.</li>
+<li>Configure dead zones.</li>
+<li>Adjust button assignments.</li>
+<li>Practise with your chosen settings.</li>
+</ul>
+</details>
+
+<div class="category">STORAGE & MAINTENANCE</div>
+
+<details>
+<summary>💾 11. Storage Management</summary>
+<ul>
+<li>Open Settings → Storage.</li>
+<li>Review console storage usage.</li>
+<li>Manage installed games.</li>
+<li>Review supported M.2 SSD expansion options.</li>
+</ul>
+</details>
+
+<details>
+<summary>🔧 12. System Maintenance</summary>
+<ul>
+<li>Keep system software updated.</li>
+<li>Keep ventilation areas clear.</li>
+<li>Clean dust from external ventilation areas carefully.</li>
+<li>Use a suitable, ventilated location for the console.</li>
+</ul>
+</details>
+
+<div class="category">TROUBLESHOOTING</div>
+
+<details>
+<summary>❓ 13. Common PS5 Problems</summary>
+<ul>
+<li>High ping: check network stability and matchmaking region.</li>
+<li>Low FPS: check the game's graphics settings.</li>
+<li>Display problems: check HDMI and display compatibility.</li>
+<li>Storage problems: review available console space.</li>
+<li>Controller problems: check battery and connection.</li>
+</ul>
+</details>
+
+<div class="notice">
+Important: PS5 optimisation cannot guarantee higher FPS
+than a game supports. Results depend on the console,
+display, game and network connection.
+</div>
+
 </div>
 </section>
 
@@ -420,37 +754,36 @@ footer span {
 
 <footer>
     <p>© 2026 <span>SLIMTWEAKS™</span> — All rights reserved.</p>
-    <p style="margin-top:8px;">Independent gaming optimisation project.
-    Not affiliated with Sony or Microsoft.</p>
+    <p>Optimise. Improve. Perform.</p>
+    <p>Independent gaming optimisation project.
+    Not affiliated with Sony, Microsoft or Epic Games.</p>
 </footer>
 
 <script>
-function showPage(page, button) {
+function showPage(page,button) {
+
     document.querySelectorAll('.page').forEach(section => {
         section.classList.remove('active');
     });
 
     const selected = document.getElementById(page);
 
-    if (selected) {
-        selected.classList.add('active');
-    }
+    if(selected) selected.classList.add('active');
 
     document.querySelectorAll('nav button').forEach(btn => {
         btn.classList.remove('active');
     });
 
-    if (button) {
+    if(button) {
         button.classList.add('active');
     } else {
         const navButton = document.querySelector(
             'nav button[onclick*="' + page + '"]'
         );
-
-        if (navButton) navButton.classList.add('active');
+        if(navButton) navButton.classList.add('active');
     }
 
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
 
