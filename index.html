@@ -3,212 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLIMTWEAKS™ | Gaming Optimisation</title>
+<meta name="theme-color" content="#090909">
+<title>jayFN Tweaks | Gaming Optimisation</title>
 
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-
-body {
-    background:#090909;
-    color:#fff;
-    font-family:Arial,sans-serif;
+:root {
+  --bg:#090909;
+  --panel:#121212;
+  --panel2:#181818;
+  --red:#ef2929;
+  --white:#fff;
+  --muted:#999;
+  --border:#292929;
 }
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+button,input {font:inherit}
+button {cursor:pointer}
 
 header {
-    background:#111;
-    border-bottom:1px solid #292929;
-    padding:18px 6%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(13,13,13,.96);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
 }
-
-.logo { font-size:25px; font-weight:900; }
-.logo span { color:#ef2929; }
-
-nav { display:flex; gap:8px; flex-wrap:wrap; }
-
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+  white-space:nowrap;
+}
+.logo span,.red {color:var(--red)}
+.logo small {
+  display:block;
+  color:#888;
+  font-size:9px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+nav {display:flex;gap:7px;flex-wrap:wrap}
 nav button {
-    background:transparent;
-    border:1px solid #333;
-    color:white;
-    padding:10px 15px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
+  background:transparent;
+  color:#ccc;
+  border:1px solid transparent;
+  border-radius:7px;
+  padding:10px 15px;
+  font-size:12px;
+  font-weight:bold;
+  transition:.2s;
 }
-
-nav button:hover, nav button.active {
-    background:#e52525;
-    border-color:#e52525;
+nav button:hover,nav button.active {
+  color:white;
+  background:var(--red);
+  border-color:var(--red);
 }
-
 .hero {
-    text-align:center;
-    padding:90px 20px;
-    background:linear-gradient(135deg,#191919,#090909);
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:100px 20px 90px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#571414 0%,transparent 55%),
+    linear-gradient(140deg,#171717,#090909 75%);
+  border-bottom:1px solid var(--border);
 }
-
+.hero:after {
+  content:"";
+  position:absolute;
+  width:400px;height:400px;
+  border:1px solid #ffffff08;
+  border-radius:50%;
+  top:-200px;left:calc(50% - 200px);
+  pointer-events:none;
+}
 .tag {
-    color:#ef2929;
-    font-size:11px;
-    font-weight:bold;
-    letter-spacing:4px;
-    margin-bottom:17px;
+  color:var(--red);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:4px;
+  margin-bottom:17px;
 }
-
-.hero h1 { font-size:clamp(35px,7vw,65px); }
-.hero h1 span { color:#ef2929; }
-.hero p { color:#aaa; margin-top:15px; line-height:1.7; }
+.hero h1 {
+  font-size:clamp(42px,8vw,78px);
+  line-height:1.1;
+  font-weight:900;
+  letter-spacing:-3px;
+}
+.hero h1 span {color:var(--red)}
+.hero p {
+  color:#aaa;
+  margin:18px auto 0;
+  max-width:570px;
+  font-size:15px;
+}
+.hero-actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
+}
+.btn {
+  display:inline-block;
+  background:var(--red);
+  color:white;
+  border:1px solid var(--red);
+  border-radius:7px;
+  padding:12px 19px;
+  font-size:12px;
+  font-weight:bold;
+  transition:.2s;
+}
+.btn:hover {background:#bd1b1b;border-color:#bd1b1b}
+.btn.secondary {background:transparent;border-color:#444}
+.btn.secondary:hover {border-color:var(--red);background:#251010}
 
 .container {
-    max-width:1100px;
-    margin:auto;
-    padding:55px 20px;
+  max-width:1120px;
+  margin:auto;
+  padding:55px 22px;
 }
-
-.section-title { font-size:28px; margin-bottom:12px; }
-.description { color:#999; line-height:1.7; margin-bottom:30px; }
-
-.cards {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:18px;
+.page {display:none}
+.page.active {display:block;animation:appear .25s ease}
+@keyframes appear {
+  from {opacity:0;transform:translateY(7px)}
+  to {opacity:1;transform:translateY(0)}
 }
-
-.card {
-    background:#151515;
-    border:1px solid #292929;
-    border-radius:12px;
-    padding:25px;
-    transition:.2s;
-}
-
-.card:hover {
-    border-color:#ef2929;
-    transform:translateY(-3px);
-}
-
-.icon { font-size:35px; margin-bottom:15px; }
-.card h3 { margin-bottom:12px; }
-.card p { color:#999; font-size:14px; line-height:1.7; }
-
-.btn {
-    background:#e52525;
-    color:white;
-    border:0;
-    border-radius:6px;
-    padding:12px 18px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:18px;
-}
-
-.btn:hover { background:#b91c1c; }
-
-.page { display:none; }
-.page.active { display:block; }
-
-.back {
-    background:transparent;
-    color:#ef2929;
-    border:1px solid #ef2929;
-    padding:10px 15px;
-    border-radius:6px;
-    cursor:pointer;
-    margin-bottom:30px;
-}
-
-.stats {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:12px;
-    margin:30px 0;
-}
-
-.stat {
-    background:#151515;
-    border:1px solid #292929;
-    padding:20px;
-    border-radius:9px;
-}
-
-.stat h3 { color:#ef2929; margin-bottom:7px; }
-.stat p { color:#999; font-size:13px; }
-
-.guide {
-    background:#151515;
-    border:1px solid #292929;
-    border-left:3px solid #ef2929;
-    padding:20px;
-    border-radius:7px;
-    margin-bottom:13px;
-}
-
-.guide h3 { margin-bottom:10px; font-size:17px; }
-.guide p { color:#aaa; line-height:1.7; font-size:14px; }
-.guide ul { margin:12px 0 0 20px; color:#aaa; }
-.guide li { margin-bottom:9px; line-height:1.6; }
-
-details {
-    background:#151515;
-    border:1px solid #292929;
-    border-radius:8px;
-    margin-bottom:12px;
-    padding:17px;
-}
-
-summary {
-    cursor:pointer;
-    font-weight:bold;
-}
-
-details p, details li {
-    color:#aaa;
-    font-size:14px;
-    line-height:1.8;
-    margin-top:12px;
-}
-
-details ul { padding-left:20px; }
-
-.notice {
-    background:#211313;
-    border:1px solid #572323;
-    padding:16px;
-    border-radius:8px;
-    color:#ddd;
-    line-height:1.7;
-    font-size:13px;
-    margin:20px 0;
-}
-
+.section-title {font-size:29px;font-weight:900;line-height:1.3}
+.description {color:var(--muted);margin:10px 0 28px;max-width:750px;font-size:14px}
 .category {
-    color:#ef2929;
-    font-size:12px;
-    font-weight:bold;
-    letter-spacing:2px;
-    margin:35px 0 15px;
+  color:var(--red);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin:35px 0 14px;
 }
-
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:17px;
+}
+.card {
+  background:linear-gradient(145deg,#181818,#101010);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  transition:.2s;
+}
+.card:hover {border-color:var(--red);transform:translateY(-4px)}
+.card .icon {font-size:34px;margin-bottom:13px}
+.card h3 {font-size:17px;margin-bottom:9px}
+.card p {font-size:13px;color:var(--muted);min-height:62px}
+.card .btn {margin-top:19px}
+.card-label {
+  color:var(--red);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+.guide {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  padding:21px;
+  border-radius:8px;
+  margin-bottom:13px;
+}
+.guide h3 {font-size:16px;margin-bottom:8px}
+.guide p {color:#aaa;font-size:14px;line-height:1.8}
+details {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-bottom:11px;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+details[open] {border-color:#713030}
+summary {
+  padding:17px 19px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:14px;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+summary::-webkit-details-marker {display:none}
+summary:after {
+  content:"+";
+  color:var(--red);
+  font-size:21px;
+}
+details[open] summary:after {content:"−"}
+.detail-content {padding:0 19px 19px}
+.detail-content p,.detail-content li {
+  color:#aaa;
+  font-size:13px;
+  line-height:1.8;
+}
+.detail-content ul,.detail-content ol {padding-left:20px;margin-top:10px}
+.detail-content li {margin-bottom:5px}
+.detail-content strong {color:#eee}
+.detail-content a {color:#ff6565}
+.guide-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  margin-top:16px;
+}
+.small-btn {
+  background:#222;
+  border:1px solid #393939;
+  color:#ddd;
+  border-radius:5px;
+  padding:7px 11px;
+  font-size:11px;
+  font-weight:bold;
+}
+.small-btn:hover {border-color:var(--red)}
+.small-btn.done {
+  background:#14251a;
+  border-color:#276b3b;
+  color:#81e6a0;
+}
+.notice {
+  background:#211313;
+  border:1px solid #572323;
+  border-radius:8px;
+  padding:17px;
+  color:#ddd;
+  font-size:13px;
+  line-height:1.8;
+  margin:22px 0;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  margin:25px 0 30px;
+}
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:17px;
+}
+.stat h3 {color:var(--red);font-size:13px;margin-bottom:4px}
+.stat p {font-size:12px;color:#999}
+.search-area {
+  display:flex;
+  gap:10px;
+  margin:25px 0;
+}
+.search-area input {
+  width:100%;
+  min-width:0;
+  padding:13px 15px;
+  background:#151515;
+  color:white;
+  border:1px solid #333;
+  border-radius:7px;
+  outline:none;
+}
+.search-area input:focus {border-color:var(--red)}
+.search-area button {
+  padding:0 17px;
+  background:#252525;
+  border:1px solid #444;
+  color:white;
+  border-radius:7px;
+}
+.progress-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:9px;
+  margin:22px 0;
+}
+.progress-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.progress-track {
+  background:#292929;
+  height:7px;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:var(--red);
+  border-radius:20px;
+  transition:width .3s;
+}
+.empty {
+  display:none;
+  color:#aaa;
+  padding:20px;
+  border:1px dashed #444;
+  border-radius:8px;
+  text-align:center;
+  font-size:13px;
+}
+.back {
+  background:transparent;
+  color:var(--red);
+  border:1px solid var(--red);
+  padding:9px 14px;
+  border-radius:6px;
+  margin-bottom:27px;
+  font-size:12px;
+  font-weight:bold;
+}
+.back:hover {background:#241010}
+.platform-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:20px 0;
+}
+.platform-links button {
+  background:#171717;
+  border:1px solid #333;
+  border-radius:6px;
+  color:#ddd;
+  padding:10px 14px;
+  font-size:12px;
+  font-weight:bold;
+}
+.platform-links button:hover {border-color:var(--red)}
 footer {
-    background:#111;
-    border-top:1px solid #292929;
-    padding:30px;
-    text-align:center;
-    color:#777;
-    font-size:13px;
-    line-height:2;
+  border-top:1px solid var(--border);
+  background:#101010;
+  text-align:center;
+  padding:32px 18px;
+  color:#777;
+  font-size:12px;
+  line-height:2;
 }
+footer span {color:var(--red)}
+footer .footer-logo {font-size:19px;font-weight:900;color:white;margin-bottom:7px}
 
-footer span { color:#ef2929; }
-
-@media(max-width:600px) {
-    header { justify-content:center; }
-    nav { justify-content:center; }
-    .hero { padding:65px 15px; }
+@media(max-width:650px) {
+  header {justify-content:center;padding:14px 12px}
+  .logo {text-align:center}
+  nav {justify-content:center;width:100%}
+  nav button {padding:9px 11px;font-size:11px}
+  .hero {padding:70px 16px}
+  .hero h1 {letter-spacing:-2px}
+  .container {padding:38px 16px}
+  .search-area {flex-direction:column}
+  .search-area button {padding:11px}
 }
 </style>
 </head>
@@ -216,347 +384,512 @@ footer span { color:#ef2929; }
 <body>
 
 <header>
-    <div class="logo">SLIM<span>TWEAKS</span>™</div>
-    <nav>
-        <button class="active" onclick="showPage('home',this)">HOME</button>
-        <button onclick="showPage('pc',this)">PC</button>
-        <button onclick="showPage('ps4',this)">PS4</button>
-        <button onclick="showPage('ps5',this)">PS5</button>
-    </nav>
+  <div class="logo">
+    jayFN <span>TWEAKS</span>
+    <small>GAMING PERFORMANCE</small>
+  </div>
+
+  <nav>
+    <button class="active" data-page="home" onclick="showPage('home',this)">HOME</button>
+    <button data-page="pc" onclick="showPage('pc',this)">PC</button>
+    <button data-page="ps4" onclick="showPage('ps4',this)">PS4</button>
+    <button data-page="ps5" onclick="showPage('ps5',this)">PS5</button>
+  </nav>
 </header>
 
 <div class="hero">
-    <div class="tag">OPTIMISE. IMPROVE. PERFORM.</div>
-    <h1>SLIM<span>TWEAKS</span>™</h1>
-    <p>Your gaming optimisation hub.<br>
-    Explore guides, settings and ways to improve your setup.</p>
+  <div class="tag">OPTIMISE. IMPROVE. PERFORM.</div>
+  <h1>jayFN <span>TWEAKS</span></h1>
+  <p>
+    Your gaming performance hub.
+    Explore detailed optimisation guides, system settings
+    and practical ways to improve your setup.
+  </p>
+  <div class="hero-actions">
+    <button class="btn" onclick="showPage('pc')">EXPLORE TWEAKS</button>
+    <button class="btn secondary" onclick="showPage('ps4')">PLAYSTATION GUIDES</button>
+  </div>
 </div>
 
 <main>
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 
 <section id="home" class="page active">
 <div class="container">
 
-    <h2 class="section-title">CHOOSE YOUR PLATFORM</h2>
-    <p class="description">
-        Select your gaming platform to explore detailed
-        optimisation guides, settings and troubleshooting.
+  <div class="tag">WELCOME TO jayFN TWEAKS</div>
+  <h2 class="section-title">CHOOSE YOUR PLATFORM</h2>
+  <p class="description">
+    Select your platform to access its guides, settings,
+    optimisation checklists and troubleshooting information.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🖥️</div>
+      <div class="card-label">WINDOWS GAMING</div>
+      <h3>PC OPTIMISATION</h3>
+      <p>Windows settings, graphics, gaming performance,
+      network configuration and latency guides.</p>
+      <button class="btn" onclick="showPage('pc')">EXPLORE PC →</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎮</div>
+      <div class="card-label">PLAYSTATION 4</div>
+      <h3>PS4 OPTIMISATION</h3>
+      <p>Network, display, DualShock 4, storage
+      and console configuration guides.</p>
+      <button class="btn" onclick="showPage('ps4')">EXPLORE PS4 →</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎮</div>
+      <div class="card-label">PLAYSTATION 5</div>
+      <h3>PS5 OPTIMISATION</h3>
+      <p>120Hz setup, performance modes, DualSense,
+      display and network guides.</p>
+      <button class="btn" onclick="showPage('ps5')">EXPLORE PS5 →</button>
+    </div>
+  </div>
+
+  <div class="category">YOUR OPTIMISATION PROGRESS</div>
+  <div class="stats">
+    <div class="stat"><h3 id="home-pc">0%</h3><p>PC guides completed</p></div>
+    <div class="stat"><h3 id="home-ps4">0%</h3><p>PS4 guides completed</p></div>
+    <div class="stat"><h3 id="home-ps5">0%</h3><p>PS5 guides completed</p></div>
+  </div>
+
+  <div class="category">ABOUT jayFN TWEAKS</div>
+
+  <div class="guide">
+    <h3>⚡ Our Mission</h3>
+    <p>
+      jayFN Tweaks is an independent gaming optimisation
+      resource. We provide practical guides to help players
+      understand their hardware, configure their devices
+      and get the most out of their gaming setups.
     </p>
+  </div>
 
-    <div class="cards">
+  <div class="guide">
+    <h3>📚 Learn Before You Tweak</h3>
+    <p>
+      Every setup is different. Our guides explain what
+      settings do, where to find them and what to consider
+      before making changes.
+    </p>
+  </div>
 
-        <div class="card">
-            <div class="icon">🖥️</div>
-            <h3>PC OPTIMISATION</h3>
-            <p>Windows optimisation, FPS improvements,
-            graphics, latency and gaming performance.</p>
-            <button class="btn" onclick="showPage('pc')">EXPLORE PC →</button>
-        </div>
-
-        <div class="card">
-            <div class="icon">🎮</div>
-            <h3>PLAYSTATION 4</h3>
-            <p>PS4 system settings, network configuration,
-            display, controller and gaming guides.</p>
-            <button class="btn" onclick="showPage('ps4')">EXPLORE PS4 →</button>
-        </div>
-
-        <div class="card">
-            <div class="icon">🎮</div>
-            <h3>PLAYSTATION 5</h3>
-            <p>PS5 performance settings, 120Hz setup,
-            DualSense, network and display optimisation.</p>
-            <button class="btn" onclick="showPage('ps5')">EXPLORE PS5 →</button>
-        </div>
-
-    </div>
-
-    <div class="category">ABOUT SLIMTWEAKS</div>
-
-    <div class="guide">
-        <h3>⚡ Our Mission</h3>
-        <p>SLIMTWEAKS provides gaming guides and
-        configuration information to help players
-        understand and improve their gaming setups.
-        Our goal is to make optimisation easier for everyone.</p>
-    </div>
-
-    <div class="guide">
-        <h3>📚 Detailed Guides</h3>
-        <p>Learn what different settings do, how to
-        configure your device and how to troubleshoot
-        common gaming problems.</p>
-    </div>
-
+  <div class="notice">
+    <strong>Important:</strong> Optimisation results depend on
+    your hardware, games, software and network.
+    No tweak can guarantee a specific FPS or ping.
+  </div>
 </div>
 </section>
 
-
-<!-- PC PAGE -->
+<!-- PC -->
 
 <section id="pc" class="page">
 <div class="container">
 
 <button class="back" onclick="showPage('home')">← BACK HOME</button>
-
-<div class="tag">SLIMTWEAKS / PC</div>
+<div class="tag">jayFN TWEAKS / PC</div>
 <h2 class="section-title">PC OPTIMISATION</h2>
 <p class="description">
-Explore Windows settings, graphics configurations
-and ways to improve your gaming experience.
+Windows 10 and 11 guides covering gaming performance,
+graphics configuration, latency and system maintenance.
 </p>
 
 <div class="stats">
-    <div class="stat"><h3>WINDOWS</h3><p>10 & 11 guides</p></div>
-    <div class="stat"><h3>FPS</h3><p>Performance guides</p></div>
-    <div class="stat"><h3>LATENCY</h3><p>Input and network</p></div>
+  <div class="stat"><h3>WINDOWS</h3><p>10 and 11 guides</p></div>
+  <div class="stat"><h3>GAMING</h3><p>Performance settings</p></div>
+  <div class="stat"><h3>NETWORK</h3><p>Connection guides</p></div>
+</div>
+
+<div class="progress-box">
+  <div class="progress-heading">
+    <span>YOUR PC OPTIMISATION PROGRESS</span>
+    <span id="pc-progress-text">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="pc-progress"></div></div>
+</div>
+
+<div class="search-area">
+  <input id="pc-search" type="search" placeholder="Search PC guides..." oninput="filterGuides('pc')">
+  <button onclick="clearSearch('pc')">CLEAR</button>
 </div>
 
 <div class="category">WINDOWS OPTIMISATION</div>
 
-<details>
+<details data-id="pc-1">
 <summary>⚡ 1. Windows Game Mode</summary>
-<p>Game Mode helps Windows prioritise gaming
-when supported.</p>
-<ul>
+<div class="detail-content">
+<p>Game Mode helps Windows manage system resources
+while supported games are running.</p>
+<ol>
 <li>Open Windows Settings.</li>
 <li>Select Gaming.</li>
 <li>Open Game Mode.</li>
 <li>Turn Game Mode on.</li>
-</ul>
+</ol>
+<p>Availability and effects can vary by Windows version and hardware.</p>
+</div>
 </details>
 
-<details>
+<details data-id="pc-2">
 <summary>🚀 2. Startup Applications</summary>
-<p>Unnecessary startup apps can use memory and
-system resources.</p>
-<ul>
+<div class="detail-content">
+<p>Unnecessary startup applications can use memory
+and system resources in the background.</p>
+<ol>
 <li>Open Task Manager.</li>
 <li>Select Startup apps.</li>
-<li>Review applications you don't need at startup.</li>
-<li>Disable only applications you recognise and don't need.</li>
-</ul>
+<li>Review the applications listed.</li>
+<li>Disable only apps you recognise and do not need at startup.</li>
+</ol>
+<p>Do not disable security software or important system components.</p>
+</div>
 </details>
 
-<details>
+<details data-id="pc-3">
 <summary>🧹 3. Storage Optimisation</summary>
-<p>Keep enough free space for Windows updates,
-games and temporary files.</p>
-<ul>
+<div class="detail-content">
+<p>Keeping enough free storage space helps Windows
+manage updates, temporary files and applications.</p>
+<ol>
 <li>Open Settings.</li>
 <li>Select System → Storage.</li>
 <li>Review temporary files.</li>
-<li>Remove files you no longer need.</li>
-</ul>
+<li>Remove only files you no longer need.</li>
+</ol>
+</div>
+</details>
+
+<details data-id="pc-4">
+<summary>🔋 4. Power Mode</summary>
+<div class="detail-content">
+<p>Windows power modes affect how your computer
+balances performance and energy consumption.</p>
+<ol>
+<li>Open Settings.</li>
+<li>Select System → Power and battery.</li>
+<li>Find Power mode.</li>
+<li>Choose an available performance setting suitable for your device.</li>
+</ol>
+<p>Some laptops may limit performance when running on battery.
+Keep temperatures and ventilation in mind.</p>
+</div>
 </details>
 
 <div class="category">GAMING PERFORMANCE</div>
 
-<details>
-<summary>🎯 4. In-Game Graphics Settings</summary>
-<p>Graphics settings affect visual quality and
-performance differently depending on your hardware.</p>
+<details data-id="pc-5">
+<summary>🎯 5. In-Game Graphics Settings</summary>
+<div class="detail-content">
+<p>Graphics settings have a direct impact on performance.
+The best configuration depends on your GPU and game.</p>
 <ul>
-<li>Lower demanding effects if performance is poor.</li>
-<li>Adjust shadows and reflections.</li>
-<li>Use a resolution supported by your monitor.</li>
-<li>Test changes individually.</li>
+<li>Reduce demanding shadows if necessary.</li>
+<li>Review reflections and other demanding effects.</li>
+<li>Use a resolution supported by your display.</li>
+<li>Test settings individually.</li>
+<li>Monitor FPS and frame-time consistency.</li>
 </ul>
+</div>
 </details>
 
-<details>
-<summary>🖥️ 5. Windows Graphics Settings</summary>
-<p>Windows allows you to select graphics preferences
-for individual applications.</p>
-<ul>
+<details data-id="pc-6">
+<summary>🖥️ 6. Windows Graphics Settings</summary>
+<div class="detail-content">
+<p>Windows allows you to choose graphics preferences
+for supported applications.</p>
+<ol>
 <li>Open Settings → System → Display.</li>
 <li>Select Graphics.</li>
-<li>Choose your game.</li>
+<li>Choose your game or add it.</li>
 <li>Review available GPU preferences.</li>
-</ul>
+</ol>
+</div>
 </details>
 
-<details>
-<summary>🎮 6. Background Applications</summary>
-<p>Close unnecessary applications while gaming.
-Recording and streaming software can also use
-CPU, GPU and memory resources.</p>
+<details data-id="pc-7">
+<summary>🎮 7. Background Applications</summary>
+<div class="detail-content">
+<p>Background software can consume CPU, GPU,
+RAM and storage resources.</p>
+<ul>
+<li>Close unnecessary applications while gaming.</li>
+<li>Check Task Manager for resource usage.</li>
+<li>Review browser tabs and background downloads.</li>
+<li>Consider the performance impact of recording software.</li>
+</ul>
+<p>Do not close essential Windows processes.</p>
+</div>
+</details>
+
+<details data-id="pc-8">
+<summary>🖥️ 8. Display Refresh Rate</summary>
+<div class="detail-content">
+<p>Make sure Windows is configured to use the
+refresh rate supported by your monitor.</p>
+<ol>
+<li>Open Settings → System → Display.</li>
+<li>Select Advanced display.</li>
+<li>Review the refresh rate options.</li>
+<li>Select a supported refresh rate.</li>
+</ol>
+<p>A high-refresh-rate monitor does not guarantee that
+a game will reach the same FPS.</p>
+</div>
 </details>
 
 <div class="category">NETWORK & LATENCY</div>
 
-<details>
-<summary>🌐 7. Network Optimisation</summary>
+<details data-id="pc-9">
+<summary>🌐 9. Network Optimisation</summary>
+<div class="detail-content">
+<p>A stable connection is important for online gaming.</p>
 <ul>
-<li>Use Ethernet when possible.</li>
-<li>Avoid large downloads while gaming.</li>
+<li>Use Ethernet where possible.</li>
+<li>Avoid large downloads during matches.</li>
 <li>Check for network congestion.</li>
-<li>Use a reliable router connection.</li>
+<li>Keep router firmware updated.</li>
+<li>Compare connection stability at different times.</li>
 </ul>
+</div>
 </details>
 
-<details>
-<summary>⌨️ 8. Input Latency</summary>
-<p>Keep graphics drivers updated and use a
-stable frame rate. Check your monitor's refresh
-rate and enable supported low-latency options.</p>
-</details>
-
-<div class="category">MAINTENANCE</div>
-
-<details>
-<summary>🔧 9. Driver Updates</summary>
-<p>Keep your graphics and chipset drivers updated
-using the official manufacturer sources.</p>
-</details>
-
-<details>
-<summary>❓ 10. Common PC Problems</summary>
+<details data-id="pc-10">
+<summary>⌨️ 10. Input Latency</summary>
+<div class="detail-content">
+<p>Input latency is the delay between an input
+and the resulting action on screen.</p>
 <ul>
-<li>Low FPS: check graphics settings and background usage.</li>
-<li>Stuttering: check temperatures and memory usage.</li>
-<li>High ping: investigate your network connection.</li>
-<li>Crashes: check game files and driver compatibility.</li>
+<li>Use a stable frame rate.</li>
+<li>Keep graphics drivers updated.</li>
+<li>Review supported low-latency game settings.</li>
+<li>Check your monitor refresh rate.</li>
+<li>Use a reliable mouse or controller connection.</li>
 </ul>
+</div>
+</details>
+
+<div class="category">DRIVERS & MAINTENANCE</div>
+
+<details data-id="pc-11">
+<summary>🔧 11. Graphics Driver Updates</summary>
+<div class="detail-content">
+<p>Graphics drivers provide software support
+for your graphics hardware.</p>
+<ul>
+<li>Identify your graphics card.</li>
+<li>Visit the official NVIDIA, AMD or Intel website.</li>
+<li>Find the driver for your specific hardware.</li>
+<li>Follow the manufacturer's installation instructions.</li>
+</ul>
+<p>A newer driver is not guaranteed to improve every game.</p>
+</div>
+</details>
+
+<details data-id="pc-12">
+<summary>🌡️ 12. Temperature Management</summary>
+<div class="detail-content">
+<p>High temperatures can cause some hardware
+to reduce performance to protect itself.</p>
+<ul>
+<li>Keep air vents unobstructed.</li>
+<li>Use the computer on a suitable surface.</li>
+<li>Keep dust away from ventilation areas.</li>
+<li>Monitor temperatures using reputable software.</li>
+</ul>
+</div>
+</details>
+
+<details data-id="pc-13">
+<summary>❓ 13. Common PC Problems</summary>
+<div class="detail-content">
+<ul>
+<li><strong>Low FPS:</strong> Review graphics settings and hardware usage.</li>
+<li><strong>Stuttering:</strong> Check temperatures, memory usage and storage.</li>
+<li><strong>High ping:</strong> Investigate network stability and server region.</li>
+<li><strong>Game crashes:</strong> Check game files and driver compatibility.</li>
+<li><strong>Slow startup:</strong> Review startup applications.</li>
+</ul>
+</div>
 </details>
 
 <div class="notice">
-Tip: No single Windows tweak guarantees higher FPS.
-Results depend on your hardware, game and configuration.
+<strong>PC NOTE:</strong> Avoid random registry edits,
+unknown optimisation scripts and disabling Windows
+security features. Only use settings you understand.
 </div>
 
 </div>
 </section>
 
-
-<!-- PS4 PAGE -->
+<!-- PS4 -->
 
 <section id="ps4" class="page">
 <div class="container">
 
 <button class="back" onclick="showPage('home')">← BACK HOME</button>
-
-<div class="tag">SLIMTWEAKS / PLAYSTATION</div>
+<div class="tag">jayFN TWEAKS / PLAYSTATION</div>
 <h2 class="section-title">PS4 OPTIMISATION</h2>
 <p class="description">
-Explore PlayStation 4 settings, connection guides,
-controller configuration and gaming tips.
+Explore PlayStation 4 network settings, display configuration,
+controller options, storage and gaming guides.
 </p>
 
 <div class="stats">
-    <div class="stat"><h3>NETWORK</h3><p>Connection guides</p></div>
-    <div class="stat"><h3>DISPLAY</h3><p>Video configuration</p></div>
-    <div class="stat"><h3>GAMING</h3><p>Performance tips</p></div>
+  <div class="stat"><h3>NETWORK</h3><p>Connection guides</p></div>
+  <div class="stat"><h3>DISPLAY</h3><p>Video configuration</p></div>
+  <div class="stat"><h3>GAMING</h3><p>Console guides</p></div>
+</div>
+
+<div class="progress-box">
+  <div class="progress-heading">
+    <span>YOUR PS4 OPTIMISATION PROGRESS</span>
+    <span id="ps4-progress-text">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="ps4-progress"></div></div>
+</div>
+
+<div class="search-area">
+  <input id="ps4-search" type="search" placeholder="Search PS4 guides..." oninput="filterGuides('ps4')">
+  <button onclick="clearSearch('ps4')">CLEAR</button>
 </div>
 
 <div class="category">NETWORK OPTIMISATION</div>
 
-<details>
+<details data-id="ps4-1">
 <summary>🌐 1. Ethernet Connection</summary>
+<div class="detail-content">
 <p>A wired connection can provide more consistent
 network performance than Wi-Fi.</p>
-<ul>
+<ol>
 <li>Connect an Ethernet cable to your PS4.</li>
 <li>Open Settings → Network.</li>
 <li>Select Set Up Internet Connection.</li>
 <li>Choose Use a LAN Cable.</li>
 <li>Select Easy for automatic configuration.</li>
-</ul>
+</ol>
+</div>
 </details>
 
-<details>
+<details data-id="ps4-2">
 <summary>🌍 2. DNS Configuration</summary>
-<p>DNS translates website and service names into
-network addresses. Changing DNS does not guarantee
-lower gaming ping.</p>
-<ul>
+<div class="detail-content">
+<p>DNS translates service names into network addresses.
+Changing DNS does not guarantee lower gaming ping.</p>
+<ol>
 <li>Open Settings → Network.</li>
 <li>Select Set Up Internet Connection.</li>
 <li>Choose Wi-Fi or LAN.</li>
 <li>Select Custom.</li>
 <li>Choose Automatic IP Address.</li>
-<li>Choose Manual DNS if you want to configure it.</li>
+<li>Select Manual DNS if you want to configure it.</li>
 <li>Save and test your connection.</li>
-</ul>
+</ol>
+</div>
 </details>
 
-<details>
+<details data-id="ps4-3">
 <summary>📡 3. Wi-Fi Connection</summary>
+<div class="detail-content">
 <ul>
 <li>Keep your console reasonably close to the router.</li>
 <li>Reduce obstacles between the router and console.</li>
 <li>Avoid heavy downloads during online matches.</li>
 <li>Compare Wi-Fi and Ethernet stability.</li>
+<li>Use a compatible Wi-Fi band for your setup.</li>
 </ul>
+</div>
 </details>
 
 <div class="category">DISPLAY & GRAPHICS</div>
 
-<details>
+<details data-id="ps4-4">
 <summary>🖥️ 4. Video Output Settings</summary>
-<ul>
+<div class="detail-content">
+<ol>
 <li>Open Settings → Sound and Screen.</li>
 <li>Select Video Output Settings.</li>
 <li>Choose a resolution supported by your display.</li>
 <li>Review RGB Range and HDR compatibility.</li>
-</ul>
-<p>Higher resolutions and HDR depend on
-your television or monitor.</p>
+</ol>
+<p>Available options depend on your PS4 model and display.</p>
+</div>
 </details>
 
-<details>
+<details data-id="ps4-5">
 <summary>🎯 5. Display Refresh Rate</summary>
-<p>PS4 games generally target up to 60 FPS.
+<div class="detail-content">
+<p>Most PS4 games target up to 60 FPS.
 A 120Hz monitor does not automatically make
 a PS4 game run at 120 FPS.</p>
+<p>Use a display configuration supported by both
+your console and your game.</p>
+</div>
 </details>
 
 <div class="category">CONTROLLER OPTIMISATION</div>
 
-<details>
+<details data-id="ps4-6">
 <summary>🎮 6. DualShock 4 Settings</summary>
+<div class="detail-content">
 <ul>
 <li>Open Settings → Devices → Controllers.</li>
 <li>Adjust available controller options.</li>
 <li>Configure button assignments if required.</li>
 <li>Adjust sensitivity inside individual games.</li>
 </ul>
+</div>
 </details>
 
-<details>
+<details data-id="ps4-7">
 <summary>🔋 7. Controller Maintenance</summary>
+<div class="detail-content">
 <ul>
-<li>Keep controller firmware and console software updated.</li>
+<li>Keep your controller clean.</li>
 <li>Use a suitable USB cable when charging.</li>
-<li>Keep the controller clean.</li>
-<li>Check for worn buttons or analogue sticks.</li>
+<li>Check for worn buttons and analogue sticks.</li>
+<li>Review controller connection problems.</li>
 </ul>
+</div>
 </details>
 
 <div class="category">STORAGE & SYSTEM</div>
 
-<details>
+<details data-id="ps4-8">
 <summary>💾 8. Storage Management</summary>
-<ul>
+<div class="detail-content">
+<ol>
 <li>Open Settings → Storage.</li>
 <li>Review installed games and applications.</li>
 <li>Remove games you no longer use.</li>
 <li>Back up important saved data.</li>
-</ul>
+</ol>
+</div>
 </details>
 
-<details>
+<details data-id="ps4-9">
 <summary>⚙️ 9. System Software Updates</summary>
+<div class="detail-content">
 <p>Keep your console updated using the official
 PlayStation system update process.</p>
+<p>Before major updates, ensure important saved data
+is backed up where possible.</p>
+</div>
 </details>
 
 <div class="category">FORTNITE OPTIMISATION</div>
 
-<details>
+<details data-id="ps4-10">
 <summary>🏆 10. Fortnite Settings</summary>
+<div class="detail-content">
 <ul>
 <li>Review your in-game controller sensitivity.</li>
 <li>Configure button assignments.</li>
@@ -564,139 +897,169 @@ PlayStation system update process.</p>
 <li>Check your matchmaking region.</li>
 <li>Use a stable internet connection.</li>
 </ul>
+</div>
 </details>
 
 <div class="notice">
-Important: PS4 hardware has fixed performance limits.
-Settings cannot turn a standard PS4 into a PS5 or
-unlock unsupported frame rates.
+<strong>PS4 NOTE:</strong> PS4 hardware has fixed performance
+limits. Settings cannot turn a standard PS4 into a PS5
+or unlock unsupported frame rates.
 </div>
 
 </div>
 </section>
 
-
-<!-- PS5 PAGE -->
+<!-- PS5 -->
 
 <section id="ps5" class="page">
 <div class="container">
 
 <button class="back" onclick="showPage('home')">← BACK HOME</button>
-
-<div class="tag">SLIMTWEAKS / PLAYSTATION</div>
+<div class="tag">jayFN TWEAKS / PLAYSTATION</div>
 <h2 class="section-title">PS5 OPTIMISATION</h2>
 <p class="description">
-Explore PlayStation 5 settings, display configuration,
-network improvements and DualSense guides.
+Explore PlayStation 5 performance settings, 120Hz setup,
+network configuration, DualSense guides and maintenance.
 </p>
 
 <div class="stats">
-    <div class="stat"><h3>120Hz</h3><p>Supported display guides</p></div>
-    <div class="stat"><h3>DUALSENSE</h3><p>Controller configuration</p></div>
-    <div class="stat"><h3>NETWORK</h3><p>Connection guides</p></div>
+  <div class="stat"><h3>120Hz</h3><p>Display guides</p></div>
+  <div class="stat"><h3>DUALSENSE</h3><p>Controller guides</p></div>
+  <div class="stat"><h3>NETWORK</h3><p>Connection guides</p></div>
+</div>
+
+<div class="progress-box">
+  <div class="progress-heading">
+    <span>YOUR PS5 OPTIMISATION PROGRESS</span>
+    <span id="ps5-progress-text">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="ps5-progress"></div></div>
+</div>
+
+<div class="search-area">
+  <input id="ps5-search" type="search" placeholder="Search PS5 guides..." oninput="filterGuides('ps5')">
+  <button onclick="clearSearch('ps5')">CLEAR</button>
 </div>
 
 <div class="category">PERFORMANCE SETTINGS</div>
 
-<details>
+<details data-id="ps5-1">
 <summary>⚡ 1. Performance Mode</summary>
+<div class="detail-content">
 <p>PS5 Game Presets can prioritise performance
 in supported games.</p>
-<ul>
+<ol>
 <li>Open Settings.</li>
 <li>Go to Saved Data and Game/App Settings.</li>
 <li>Select Game Presets.</li>
 <li>Choose Performance Mode or Resolution Mode.</li>
-</ul>
+</ol>
 <p>Individual games may have their own graphics settings.</p>
+</div>
 </details>
 
-<details>
+<details data-id="ps5-2">
 <summary>🎮 2. Game Performance Settings</summary>
-<p>Some games offer separate graphics options.</p>
+<div class="detail-content">
 <ul>
 <li>Look for Performance and Quality modes.</li>
 <li>Choose the mode that suits your preferences.</li>
 <li>Check whether the game supports 120 FPS.</li>
+<li>Review individual game graphics settings.</li>
 </ul>
+</div>
 </details>
 
 <div class="category">DISPLAY & GRAPHICS</div>
 
-<details>
+<details data-id="ps5-3">
 <summary>🖥️ 3. 120Hz Display Setup</summary>
-<ul>
+<div class="detail-content">
+<ol>
 <li>Open Settings → Screen and Video.</li>
 <li>Select Video Output.</li>
 <li>Check your current resolution and refresh rate.</li>
 <li>Enable 120Hz Output when supported.</li>
 <li>Use a compatible display and HDMI connection.</li>
-</ul>
-<p>Not every game supports 120Hz or 120 FPS.
-Your monitor or TV must also support the feature.</p>
+</ol>
+<p>Not every game supports 120Hz or 120 FPS.</p>
+</div>
 </details>
 
-<details>
+<details data-id="ps5-4">
 <summary>🌈 4. HDR Settings</summary>
-<ul>
+<div class="detail-content">
+<ol>
 <li>Open Settings → Screen and Video.</li>
 <li>Select Video Output.</li>
 <li>Review HDR settings.</li>
 <li>Calibrate HDR using the on-screen instructions.</li>
-</ul>
+</ol>
+</div>
 </details>
 
-<details>
+<details data-id="ps5-5">
 <summary>📺 5. Resolution Configuration</summary>
+<div class="detail-content">
 <p>Choose Automatic or a resolution supported
 by your display. A higher resolution does not
 always mean a higher frame rate.</p>
+</div>
 </details>
 
 <div class="category">NETWORK OPTIMISATION</div>
 
-<details>
+<details data-id="ps5-6">
 <summary>🌐 6. Ethernet Configuration</summary>
-<ul>
+<div class="detail-content">
+<ol>
 <li>Connect an Ethernet cable.</li>
 <li>Open Settings → Network → Settings.</li>
 <li>Select Set Up Internet Connection.</li>
 <li>Choose Set Up Wired LAN.</li>
 <li>Test your connection.</li>
-</ul>
+</ol>
+</div>
 </details>
 
-<details>
+<details data-id="ps5-7">
 <summary>📡 7. Wi-Fi Configuration</summary>
+<div class="detail-content">
 <ul>
 <li>Use a reliable Wi-Fi signal.</li>
 <li>Consider 5GHz Wi-Fi when close enough to the router.</li>
 <li>Reduce interference from other devices.</li>
 <li>Compare connection stability with Ethernet.</li>
 </ul>
+</div>
 </details>
 
-<details>
+<details data-id="ps5-8">
 <summary>🌍 8. DNS Settings</summary>
-<p>You can configure DNS manually through
-the PS5 network settings. Different DNS providers
-do not guarantee lower ping or faster matchmaking.</p>
+<div class="detail-content">
+<p>You can configure DNS manually through PS5
+network settings. Different DNS providers do not
+guarantee lower ping or faster matchmaking.</p>
+</div>
 </details>
 
 <div class="category">DUALSENSE CONTROLLER</div>
 
-<details>
+<details data-id="ps5-9">
 <summary>🎮 9. DualSense Configuration</summary>
-<ul>
+<div class="detail-content">
+<ol>
 <li>Open Settings → Accessories → Controller.</li>
 <li>Review vibration intensity.</li>
 <li>Adjust trigger effect intensity.</li>
 <li>Configure other available controller preferences.</li>
-</ul>
+</ol>
+</div>
 </details>
 
-<details>
+<details data-id="ps5-10">
 <summary>🎯 10. Fortnite Controller Settings</summary>
+<div class="detail-content">
 <ul>
 <li>Configure look sensitivity.</li>
 <li>Review ADS sensitivity.</li>
@@ -704,47 +1067,54 @@ do not guarantee lower ping or faster matchmaking.</p>
 <li>Adjust button assignments.</li>
 <li>Practise with your chosen settings.</li>
 </ul>
+</div>
 </details>
 
 <div class="category">STORAGE & MAINTENANCE</div>
 
-<details>
+<details data-id="ps5-11">
 <summary>💾 11. Storage Management</summary>
+<div class="detail-content">
 <ul>
 <li>Open Settings → Storage.</li>
 <li>Review console storage usage.</li>
 <li>Manage installed games.</li>
 <li>Review supported M.2 SSD expansion options.</li>
 </ul>
+</div>
 </details>
 
-<details>
+<details data-id="ps5-12">
 <summary>🔧 12. System Maintenance</summary>
+<div class="detail-content">
 <ul>
 <li>Keep system software updated.</li>
 <li>Keep ventilation areas clear.</li>
-<li>Clean dust from external ventilation areas carefully.</li>
+<li>Clean external ventilation areas carefully.</li>
 <li>Use a suitable, ventilated location for the console.</li>
 </ul>
+</div>
 </details>
 
 <div class="category">TROUBLESHOOTING</div>
 
-<details>
+<details data-id="ps5-13">
 <summary>❓ 13. Common PS5 Problems</summary>
+<div class="detail-content">
 <ul>
-<li>High ping: check network stability and matchmaking region.</li>
-<li>Low FPS: check the game's graphics settings.</li>
-<li>Display problems: check HDMI and display compatibility.</li>
-<li>Storage problems: review available console space.</li>
-<li>Controller problems: check battery and connection.</li>
+<li><strong>High ping:</strong> Check network stability and matchmaking region.</li>
+<li><strong>Low FPS:</strong> Check the game's graphics settings.</li>
+<li><strong>Display problems:</strong> Check HDMI and display compatibility.</li>
+<li><strong>Storage problems:</strong> Review available console space.</li>
+<li><strong>Controller problems:</strong> Check battery and connection.</li>
 </ul>
+</div>
 </details>
 
 <div class="notice">
-Important: PS5 optimisation cannot guarantee higher FPS
-than a game supports. Results depend on the console,
-display, game and network connection.
+<strong>PS5 NOTE:</strong> Optimisation cannot guarantee
+higher FPS than a game supports. Results depend on
+the console, display, game and network.
 </div>
 
 </div>
@@ -753,38 +1123,186 @@ display, game and network connection.
 </main>
 
 <footer>
-    <p>© 2026 <span>SLIMTWEAKS™</span> — All rights reserved.</p>
-    <p>Optimise. Improve. Perform.</p>
-    <p>Independent gaming optimisation project.
-    Not affiliated with Sony, Microsoft or Epic Games.</p>
+  <div class="footer-logo">jayFN <span>TWEAKS</span></div>
+  <p>© 2026 jayFN Tweaks. All rights reserved.</p>
+  <p>Optimise. Improve. Perform.</p>
+  <p>Independent gaming optimisation project.</p>
+  <p>Not affiliated with Sony, Microsoft or Epic Games.</p>
 </footer>
 
 <script>
+const platformIds = ['pc','ps4','ps5'];
+
 function showPage(page,button) {
+  document.querySelectorAll('.page').forEach(section => {
+    section.classList.remove('active');
+  });
 
-    document.querySelectorAll('.page').forEach(section => {
-        section.classList.remove('active');
-    });
+  const selected = document.getElementById(page);
+  if (!selected) return;
 
-    const selected = document.getElementById(page);
+  selected.classList.add('active');
 
-    if(selected) selected.classList.add('active');
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.toggle('active',btn.dataset.page === page);
+  });
 
-    document.querySelectorAll('nav button').forEach(btn => {
-        btn.classList.remove('active');
-    });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-    if(button) {
-        button.classList.add('active');
-    } else {
-        const navButton = document.querySelector(
-            'nav button[onclick*="' + page + '"]'
-        );
-        if(navButton) navButton.classList.add('active');
+function getCompleted() {
+  try {
+    return JSON.parse(localStorage.getItem('jayfn-completed') || '[]');
+  } catch(error) {
+    return [];
+  }
+}
+
+function saveCompleted(items) {
+  try {
+    localStorage.setItem('jayfn-completed',JSON.stringify(items));
+  } catch(error) {
+    console.warn('Progress could not be saved in this browser.');
+  }
+}
+
+function updateProgress(platform) {
+  const guides = [...document.querySelectorAll(
+    '#' + platform + ' details[data-id]'
+  )];
+
+  const completed = getCompleted();
+  const total = guides.length;
+  const count = guides.filter(guide =>
+    completed.includes(guide.dataset.id)
+  ).length;
+
+  const percentage = total ? Math.round(count / total * 100) : 0;
+
+  const bar = document.getElementById(platform + '-progress');
+  const label = document.getElementById(platform + '-progress-text');
+
+  if(bar) bar.style.width = percentage + '%';
+  if(label) label.textContent = percentage + '% (' + count + '/' + total + ')';
+
+  const homeLabel = document.getElementById('home-' + platform);
+  if(homeLabel) homeLabel.textContent = percentage + '%';
+}
+
+function setupGuideButtons() {
+  document.querySelectorAll('details[data-id]').forEach(guide => {
+    if(guide.dataset.setup === 'true') return;
+    guide.dataset.setup = 'true';
+
+    const content = guide.querySelector('.detail-content');
+    if(!content) return;
+
+    const actions = document.createElement('div');
+    actions.className = 'guide-actions';
+
+    const completeButton = document.createElement('button');
+    completeButton.className = 'small-btn';
+
+    const copyButton = document.createElement('button');
+    copyButton.className = 'small-btn';
+    copyButton.textContent = 'COPY GUIDE';
+
+    function refreshButton() {
+      const completed = getCompleted().includes(guide.dataset.id);
+      completeButton.classList.toggle('done',completed);
+      completeButton.textContent = completed
+        ? '✓ COMPLETED'
+        : 'MARK AS COMPLETE';
     }
 
-    window.scrollTo({top:0,behavior:'smooth'});
+    completeButton.addEventListener('click',() => {
+      const completed = getCompleted();
+      const id = guide.dataset.id;
+
+      if(completed.includes(id)) {
+        saveCompleted(completed.filter(item => item !== id));
+      } else {
+        saveCompleted([...completed,id]);
+      }
+
+      refreshButton();
+      updateAllProgress();
+    });
+
+    copyButton.addEventListener('click',async () => {
+      const textToCopy = guide.querySelector('summary').innerText +
+        '\n' + content.innerText;
+
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        copyButton.textContent = 'COPIED!';
+      } catch(error) {
+        copyButton.textContent = 'COPY UNAVAILABLE';
+      }
+
+      setTimeout(() => copyButton.textContent = 'COPY GUIDE',1600);
+    });
+
+    actions.append(completeButton,copyButton);
+    content.appendChild(actions);
+    refreshButton();
+  });
 }
+
+function updateAllProgress() {
+  platformIds.forEach(updateProgress);
+}
+
+function filterGuides(platform) {
+  const input = document.getElementById(platform + '-search');
+  const query = input.value.trim().toLowerCase();
+
+  const guides = document.querySelectorAll(
+    '#' + platform + ' details[data-id]'
+  );
+
+  let visibleCount = 0;
+
+  guides.forEach(guide => {
+    const matches = guide.innerText.toLowerCase().includes(query);
+    guide.style.display = matches ? '' : 'none';
+
+    if(matches) {
+      visibleCount++;
+      if(query) guide.open = true;
+    }
+  });
+
+  const noResults = document.getElementById(platform + '-no-results');
+
+  if(noResults) {
+    noResults.style.display = visibleCount ? 'none' : 'block';
+  }
+}
+
+function clearSearch(platform) {
+  const input = document.getElementById(platform + '-search');
+  input.value = '';
+  filterGuides(platform);
+}
+
+function setupSearchMessages() {
+  platformIds.forEach(platform => {
+    const section = document.getElementById(platform);
+    const message = document.createElement('div');
+
+    message.className = 'empty';
+    message.id = platform + '-no-results';
+    message.textContent = 'No matching guides found. Try another search.';
+
+    const search = section.querySelector('.search-area');
+    search.after(message);
+  });
+}
+
+setupGuideButtons();
+setupSearchMessages();
+updateAllProgress();
 </script>
 
 </body>
